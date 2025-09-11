@@ -29,5 +29,46 @@ public class aulaTest {
 
     }
 
+    @Test
+    public void loginTesteFail() {
+
+        // Dado: que esteja na página https://www.saucedemo.com/
+
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://www.saucedemo.com/");
+        assert driver.getCurrentUrl().equals("https://www.saucedemo.com/");
+
+        // Quando: inserido dados de usuário e senha inválido
+
+        driver.findElement(By.id("user-name")).sendKeys("user");
+        driver.findElement(By.id("password")).sendKeys("password");
+        driver.findElement(By.id("login-button")).click();
+
+
+
+        driver.findElement(By.xpath("//h3[text()='Epic sadface: Username and password do not match any user in this service']"));
+
+        driver.quit();
+    }
+
+    @Test
+    public void loginCamposVaziosFail() {
+        // Dado: que esteja na página https://www.saucedemo.com/
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://www.saucedemo.com/");
+        assert driver.getCurrentUrl().equals("https://www.saucedemo.com/");
+
+        // Quando: os campos estiverem vazios
+        driver.findElement(By.id("login-button")).click();
+
+        // Então: recebe menssagem de erro
+
+        driver.findElement(By.xpath("//h3[text()='Epic sadface: Username is required']"));
+
+        driver.quit();
+    }
+
+
+
 }
 
