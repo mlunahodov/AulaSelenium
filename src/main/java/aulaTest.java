@@ -38,7 +38,7 @@ public class aulaTest {
         driver.get("https://www.saucedemo.com/");
         assert driver.getCurrentUrl().equals("https://www.saucedemo.com/");
 
-        // Quando: inserido dados de usuário e senha inválido
+        // Quando: inserido dados de usuário invalido e senha inválido
 
         driver.findElement(By.id("user-name")).sendKeys("user");
         driver.findElement(By.id("password")).sendKeys("password");
@@ -68,6 +68,25 @@ public class aulaTest {
         driver.quit();
     }
 
+
+    @Test
+    public void loginSenhaVaziaFail() {
+
+        //Dado: que esteja na página saucedemo.com
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://www.saucedemo.com/");
+        assert driver.getCurrentUrl().equals("https://www.saucedemo.com/");
+        assert driver.getTitle().equals("Swag Labs");
+
+        //Quando: Inserido username válido e deixado campo password vazio
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("login-button")).click();
+
+        //Então: deverá fechar a label de erro
+        driver.findElement(By.className("error-button")).click();
+
+        driver.quit();
+    }
 
 
 }
